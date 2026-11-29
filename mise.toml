@@ -115,6 +115,12 @@ done
 curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/main/scripts/install.sh | bash -s -- --scope "$scope" --rules all --yes
 """
 
+# OpenLore: интеграцию репозитория делает сам openlore (repo-only — только этот репозиторий,
+# без user-scope записей), mise лишь доставляет инструмент и даёт задачу инициализации.
+[tasks.init-openlore]
+description = "Настроить интеграцию OpenLore в этом репозитории и построить индекс (openlore install --repo-only)"
+run = "openlore install --repo-only"
+
 [tasks.openspec-init]
 description = "Развернуть инструменты SDD: openspec init (--scope project по умолчанию, --tools передаёт вызывающий)"
 run = """
