@@ -5,6 +5,7 @@
 node = "26"
 python = "3.15"
 "npm:@fission-ai/openspec" = "2.1.0"
+"npm:openlore" = "3.8.0"
 pitchfork = "2"
 
 # Экспериментальная фича mise daemons принята стандартом (ENV-002); версии mise и pitchfork закреплены.
