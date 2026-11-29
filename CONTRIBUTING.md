@@ -23,7 +23,7 @@
 | Правила репозитория | `.tessera/rules/` — копии поставки tessera, ведёт установщик (`mise run init-tessera`) |
 | Терминология домена | [`GLOSSARY.md`](./GLOSSARY.md) |
 | Точка входа агентов | `AGENTS.md` — создаёт установщик tessera |
-| Собственные навыки проекта | `.claude/skills/` |
+| Собственные навыки проекта | `.claude/skills/` — вне git, воспроизводятся установкой (openspec init, tessera) |
 | Навыки поставки tessera | ссылки установщика в `.agents/skills/` и `.claude/skills/`, вне git |
 | Утилита классификации | `tools/classifier/` |
 | Утилита раскладки проектов | `tools/layout/` |
@@ -35,8 +35,7 @@
 | Шаблоны операций | `templates/` |
 | Окружение: инструменты, задачи, демоны | `mise.toml` |
 
-Каталог `.zcode/skills/` — жёсткие связи на `.claude/skills/`: правится один файл, второй
-следует сам.
+Каталог `.zcode/skills/` — связи на `.claude/skills/`: их ведёт харнес и установка, не git.
 
 ---
 
@@ -94,3 +93,4 @@ cd tools/layout && uv run ruff check .       # линтер раскладки
 | 1.1.1 | 2026-11-25 | WRSP-039, OpenSpec change `connect-tessera-framework` | ZCode | GLM-5.3 | Правила переведены с корневого каталога на копии поставки tessera `.tessera/rules/` (7 ссылок таблицы норм); в устройстве правила названы копиями установщика, точка входа сведена к `AGENTS.md`, строка навыков разделена на собственные и поставки; проверки не менялись |
 | 1.1.2 | 2026-11-28 | WRSP-042, OpenSpec change `add-solution-extract` | ZCode | GLM-5.3 | В таблицу «Устройство репозитория» добавлена строка фонда «Пакеты проектных решений — `docs/solutions/`» |
 | 1.1.3 | 2026-11-29 | WRSP-040, OpenSpec change `ignore-solution-artifacts`, задача 2.2 | ZCode | GLM-5.4 | Строка фонда уточнена пометкой «локальный фонд, вне git»: каталоги `docs/solutions/` и `docs/archive/solutions/` исключены из системы контроля версий (`.gitignore`), пакеты не коммитятся |
+| 1.1.4 | 2026-11-29 | WRSP-040, OpenSpec change `localize-harness-artifacts`, задача 2.1 | ZCode | GLM-5.4 | Строка «Собственные навыки проекта» — `.claude/skills/` вне git, воспроизводятся установкой (openspec init, tessera); примечание о `.zcode/skills/` — связи ведёт харнес и установка, не git (хвост PR #41: `.claude/` исключён из git целиком) |
