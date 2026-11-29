@@ -115,8 +115,19 @@ curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/ma
 """
 
 [tasks.openspec-init]
-description = "Развернуть инструменты SDD: openspec init"
-run = "openspec init --tools claude --language ru"
+description = "Развернуть инструменты SDD: openspec init (--scope project по умолчанию, --tools передаёт вызывающий)"
+run = """
+scope=project
+passthrough=""
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --scope) scope="$2"; shift 2 ;;
+        --scope=*) scope="${1#--scope=}"; shift ;;
+        *) passthrough="$passthrough $1"; shift ;;
+    esac
+done
+openspec init --scope "$scope" --language ru $passthrough
+"""
 
 # Контейнер формальной проверки требований (add-formal-validation, ENV-001: инструменты
 # хоста не растут — SPOT и Z3 живут в образе на Debian-пакетах). Сборка идемпотентна.
