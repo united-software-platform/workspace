@@ -52,6 +52,9 @@ tools/layout/.ruff_cache/
 # в хранилище машины, правила — копиями в .tessera/rules/ (копии коммитятся, реестр — метка машины)
 .agents/
 .tessera/registry.json
+# Проектные решения и их архив: локальные артефакты, коммиту не подлежат
+docs/archive/solutions/
+docs/solutions/
 # В .claude/skills/ отслеживаются только собственные навыки проекта
 .claude/skills/*
 !.claude/skills/classify
