@@ -117,9 +117,11 @@ curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/ma
 
 # OpenLore: интеграцию репозитория делает сам openlore (repo-only — только этот репозиторий,
 # без user-scope записей), mise лишь доставляет инструмент и даёт задачу инициализации.
+# Поверхность одна — agents-md: точка входа агентов в репозитории единственная (AGENTS.md),
+# поверхность claude-code (CLAUDE.md) не создаётся.
 [tasks.init-openlore]
-description = "Настроить интеграцию OpenLore в этом репозитории и построить индекс (openlore install --repo-only)"
-run = "openlore install --repo-only"
+description = "Настроить интеграцию OpenLore в этом репозитории (AGENTS.md) и построить индекс (openlore install --repo-only --agent agents-md)"
+run = "openlore install --repo-only --agent agents-md"
 
 [tasks.openspec-init]
 description = "Развернуть инструменты SDD: openspec init (--scope project по умолчанию, --tools передаёт вызывающий)"
