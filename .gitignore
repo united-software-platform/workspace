@@ -10,7 +10,6 @@
 
 # Служебные файлы IDE и локальные настройки агента
 .idea/
-.claude/settings.local.json
 __pycache__/
 
 # Локальные данные интеграций: сессии ZCode, извлечения досок Miro
@@ -55,18 +54,7 @@ tools/layout/.ruff_cache/
 # Проектные решения и их архив: локальные артефакты, коммиту не подлежат
 docs/archive/solutions/
 docs/solutions/
-# В .claude/skills/ отслеживаются только собственные навыки проекта
-.claude/skills/*
-!.claude/skills/classify
-!.claude/skills/classify-batch
-!.claude/skills/classify-batch-enrich
-!.claude/skills/domain-layout
-!.claude/skills/openspec-apply-change
-!.claude/skills/openspec-archive-change
-!.claude/skills/openspec-explore
-!.claude/skills/openspec-propose
-!.claude/skills/openspec-sync-specs
-!.claude/skills/openspec-update-change
-!.claude/skills/requirement-add
-!.claude/skills/solution-extract
+# .claude — каталог харнеса Claude Code: настройки, команды openspec и навыки
+# (собственные и поставки) — артефакты машины, коммиту не подлежат
+.claude/
 # <<< tessera-supply
