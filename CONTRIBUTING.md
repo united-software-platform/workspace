@@ -29,7 +29,7 @@
 | Утилита раскладки проектов | `tools/layout/` |
 | Спецификации и изменения | `openspec/` |
 | Карточки требований | `docs/requirements/` |
-| Пакеты проектных решений | `docs/solutions/` |
+| Пакеты проектных решений | `docs/solutions/` — локальный фонд, вне git |
 | Документ кейсов | `docs/use-cases.md` |
 | Свидетельства прогонов | `backlog/` |
 | Шаблоны операций | `templates/` |
@@ -93,3 +93,4 @@ cd tools/layout && uv run ruff check .       # линтер раскладки
 | 1.1.0 | 2026-11-23 | WRSP-038, OpenSpec change `add-domain-layout-tool` | ZCode | GLM-5.3 | В устройство добавлена утилита раскладки `tools/layout/`; в проверки — тесты, типы и линтер раскладки одной командой каждая |
 | 1.1.1 | 2026-11-25 | WRSP-039, OpenSpec change `connect-tessera-framework` | ZCode | GLM-5.3 | Правила переведены с корневого каталога на копии поставки tessera `.tessera/rules/` (7 ссылок таблицы норм); в устройстве правила названы копиями установщика, точка входа сведена к `AGENTS.md`, строка навыков разделена на собственные и поставки; проверки не менялись |
 | 1.1.2 | 2026-11-28 | WRSP-042, OpenSpec change `add-solution-extract` | ZCode | GLM-5.3 | В таблицу «Устройство репозитория» добавлена строка фонда «Пакеты проектных решений — `docs/solutions/`» |
+| 1.1.3 | 2026-11-29 | WRSP-040, OpenSpec change `ignore-solution-artifacts`, задача 2.2 | ZCode | GLM-5.4 | Строка фонда уточнена пометкой «локальный фонд, вне git»: каталоги `docs/solutions/` и `docs/archive/solutions/` исключены из системы контроля версий (`.gitignore`), пакеты не коммитятся |
