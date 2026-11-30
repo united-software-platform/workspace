@@ -1,0 +1,40 @@
+{
+  "version": "1.3.0",
+  "projectType": "python",
+  "openspecPath": "openspec",
+  "analysis": {
+    "maxFiles": 100000,
+    "includePatterns": [],
+    "excludePatterns": [
+      "projects/**/.venv/**",
+      "**/node_modules/**",
+      "**/__pycache__/**"
+    ]
+  },
+  "generation": {
+    "model": "deepseek/deepseek-v4-pro",
+    "domains": "auto"
+  },
+  "filePolicies": {
+    "rules": [
+      {
+        "id": "exclude-project-venvs",
+        "pattern": "projects/**/.venv/",
+        "reason": "venv-мусор вложенных клонов (liquibase-forge) не должен попадать в индекс: include-override перекрывает excludePatterns, политика — единственный барьер",
+        "lanes": {
+          "index": "exclude",
+          "watch": "exclude",
+          "embed": "exclude"
+        }
+      }
+    ]
+  },
+  "panicResponse": {
+    "mode": "off"
+  },
+  "createdAt": "2026-11-29T19:30:58.186Z",
+  "lastRun": null,
+  "governance": {
+    "autopilot": true
+  }
+}
