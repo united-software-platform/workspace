@@ -58,3 +58,4 @@ docs/solutions/
 # (собственные и поставки) — артефакты машины, коммиту не подлежат
 .claude/
 # <<< tessera-supply
+.openlore/

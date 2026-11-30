@@ -5,6 +5,7 @@
 node = "26"
 python = "3.15"
 "npm:@fission-ai/openspec" = "2.1.0"
+"npm:openlore" = "3.8.0"
 pitchfork = "2"
 
 # Экспериментальная фича mise daemons принята стандартом (ENV-002); версии mise и pitchfork закреплены.
@@ -113,6 +114,14 @@ while [ "$#" -gt 0 ]; do
 done
 curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/main/scripts/install.sh | bash -s -- --scope "$scope" --rules all --yes
 """
+
+# OpenLore: интеграцию репозитория делает сам openlore (repo-only — только этот репозиторий,
+# без user-scope записей), mise лишь доставляет инструмент и даёт задачу инициализации.
+# Поверхность одна — agents-md: точка входа агентов в репозитории единственная (AGENTS.md),
+# поверхность claude-code (CLAUDE.md) не создаётся.
+[tasks.init-openlore]
+description = "Настроить интеграцию OpenLore в этом репозитории (AGENTS.md) и построить индекс (openlore install --repo-only --agent agents-md)"
+run = "openlore install --repo-only --agent agents-md"
 
 [tasks.openspec-init]
 description = "Развернуть инструменты SDD: openspec init (--scope project по умолчанию, --tools передаёт вызывающий)"
