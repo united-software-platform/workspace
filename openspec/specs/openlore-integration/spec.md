@@ -1,7 +1,13 @@
 # openlore-integration Specification
 
 ## Purpose
-TBD - created by archiving change add-openlore-integration. Update Purpose after archive.
+
+Интеграция OpenLore — локального code intelligence и guardrails для агентов — в репозиторий:
+нормы подключения инструмента и его машинных частей. Закрепляет принятые решения WRSP-043:
+зависимость пином mise, единственная интеграционная поверхность `AGENTS.md`, поверхности
+харнессов, MCP-регистрация и индекс — локальные для машины и вне git, корпус поиска покрывает
+репозиторий и клоны без окружений зависимостей, внешние LLM/embedding-провайдеры подключаются
+переменными окружения, автоматическая генерация спек ограничена валидацией и приёмкой.
 
 ## Requirements
 
