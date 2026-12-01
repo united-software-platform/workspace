@@ -111,18 +111,21 @@ description = "Настроить интеграцию OpenLore в этом ре
 run = "openlore install --repo-only --agent agents-md"
 
 [tasks.openspec-init]
-description = "Развернуть инструменты SDD: openspec init (--scope project по умолчанию, --tools передаёт вызывающий)"
+description = "Развернуть инструменты SDD: openspec init (--scope project; --tools <харнес|all|none> — умолчание claude, напр. --tools zcode или --tools claude,zcode)"
 run = """
 scope=project
+tools=claude
 passthrough=""
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --scope) scope="$2"; shift 2 ;;
         --scope=*) scope="${1#--scope=}"; shift ;;
+        --tools) tools="$2"; shift 2 ;;
+        --tools=*) tools="${1#--tools=}"; shift ;;
         *) passthrough="$passthrough $1"; shift ;;
     esac
 done
-openspec init --scope "$scope" --language ru $passthrough
+openspec init --scope "$scope" --tools "$tools" --language ru $passthrough
 """
 
 # Контейнер формальной проверки требований (add-formal-validation, ENV-001: инструменты
