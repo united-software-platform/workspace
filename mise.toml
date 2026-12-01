@@ -1,4 +1,4 @@
-# Инструментарий окружения: mise — единственный менеджер (.tessera/rules/environment.md, ENV-001).
+# Инструментарий окружения: mise — единственный менеджер (openspec/specs/environment, ENV-001).
 # Харнессы (claude, codex, dsh) намеренно не закреплены: выбор агента остаётся за пользователем.
 # pitchfork — supervisor демонов общего набора сервисов (ENV-002).
 [tools]
@@ -27,7 +27,7 @@ MINIO_PORT = "9000"
 # OpenSearch (+ Dashboards) и MinIO — run-форма docker: серверных бинарей в реестрах mise нет,
 # шаблоны {{ env.* }} подставляют секреты из .env и порты из [env] (рендерятся только в run).
 # Образ minio — собственная сборка форка united-software-platform/minio из исходников
-# upstream-тега: публичные образы MinIO закрыты (см. .tessera/rules/environment.md, ограничения).
+# upstream-тега: публичные образы MinIO закрыты (см. openspec/specs/environment/spec.md, ограничения).
 [daemons.postgres]
 preset = "postgres"
 version = "18"
@@ -82,7 +82,7 @@ sys.exit(0 if ok else 1)
 
 [tasks.init]
 description = "Полная инициализация локального окружения (все init-* по порядку)"
-depends = ["init-env", "init-gitignore", "init-tessera"]
+depends = ["init-env", "init-gitignore"]
 
 [tasks.init-env]
 description = "Создать .env из шаблона .env.example; существующий не перезаписывается"
@@ -100,19 +100,6 @@ run = """
 for entry in '.env'; do
     grep -qxF "$entry" .gitignore 2>/dev/null || printf '%s\n' "$entry" >> .gitignore
 done
-"""
-
-[tasks.init-tessera]
-description = "Установить поставку tessera: навыки, правила, точку входа AGENTS.md; --scope project|user (умолчание project)"
-run = """
-scope=project
-while [ "$#" -gt 0 ]; do
-    case "$1" in
-        --scope) scope="$2"; shift 2 ;;
-        *) shift ;;
-    esac
-done
-curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/main/scripts/install.sh | bash -s -- --scope "$scope" --rules all --yes
 """
 
 # OpenLore: интеграцию репозитория делает сам openlore (repo-only — только этот репозиторий,
