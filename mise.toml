@@ -112,6 +112,11 @@ done
 description = "Настроить интеграцию OpenLore в этом репозитории (AGENTS.md) и построить индекс (openlore install --repo-only --agent agents-md)"
 run = "openlore install --repo-only --agent agents-md"
 
+[tasks.init-tessera-rules]
+description = "Подключить правила tessera: минимальный состав (без formular и mattpocock-skills)"
+dir = "projects/data-engineering/data-modeling/forge"
+run = "curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/main/scripts/install.sh | bash -s -- --components tessera --scope project --rules all --yes"
+
 [tasks.openspec-init]
 description = "Развернуть инструменты SDD: openspec init (--scope project; --tools <харнес|all|none> — умолчание claude, напр. --tools zcode или --tools claude,zcode)"
 run = """

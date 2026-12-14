@@ -2,6 +2,14 @@
 
 Точка входа правил для агентов, работающих в проекте.
 
+## Граница подпроектов projects/
+
+Каталог `projects/` — самостоятельные репозитории. Агент, работающий в подпроекте,
+не меняет файлы зонтика: корневой `mise.toml` (задачи подпроекта — включая задачи
+с `dir =` в подпроект — живут в `mise.toml` самого подпроекта), корневые `AGENTS.md`,
+`openspec/`, `docs/`. Агент зонтика, в свою очередь, не правит внутренности
+подпроектов без явного поручения. Сверху вниз — только чтение.
+
 <!-- BEGIN OPENLORE (managed — edits inside this block will be overwritten) -->
 <!-- openlore-fingerprint: c1f401fd1c675df7 -->
 This project uses OpenLore for persistent architectural memory.
