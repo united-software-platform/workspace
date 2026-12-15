@@ -9,3 +9,23 @@
 с `dir =` в подпроект — живут в `mise.toml` самого подпроекта), корневые `AGENTS.md`,
 `openspec/`, `docs/`. Агент зонтика, в свою очередь, не правит внутренности
 подпроектов без явного поручения. Сверху вниз — только чтение.
+
+<!-- delivery-tessera-20261215033343 -->
+
+## Правила tessera
+
+Секцию ведёт скрипт поставки tessera: правила подключены 2026-12-15 в 03:33:43. Правки внутри секции не сохраняются — повторная установка перепишет её. Свои инструкции пишите вне секции.
+
+Перед выполнением любой задачи агент обязан полностью прочитать перечисленные правила:
+
+- [Чистая архитектура](./.tessera/rules/clean-architecture.md)
+- [CQRS](./.tessera/rules/cqrs.md)
+- [Domain Driven Design (DDD)](./.tessera/rules/ddd.md)
+- [Правила документации](./.tessera/rules/documentation-rules.md)
+- [Правила окружения](./.tessera/rules/environment.md)
+- [Правила Git-процесса проекта](./.tessera/rules/git-rules.md)
+- [Правила документов проекта](./.tessera/rules/project-docs-rules.md)
+- [Правила чтения документов](./.tessera/rules/reading-rules.md)
+- [Нормы классов ПО](./.tessera/rules/software-class-rules.md)
+
+<!-- /delivery-tessera-20261215033343 -->
