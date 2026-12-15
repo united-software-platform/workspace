@@ -1,0 +1,8 @@
+# Впуск дерева projects в индекс OpenLore: .gitignore держит его вне git (/projects/),
+# а .openlore-ignore грузится после .gitignore, поэтому негации его переопределяют.
+# Явный --include здесь не используется: он trusted-override и протаскивает venv
+# вложенных клонов мимо всех exclusion-слоёв (см. file-walker.js: matchesIncludeLineage).
+!projects/
+!projects/**/
+# venv вложенных клонов (liquibase-forge) в индекс не идёт: мусор, 63% графа.
+projects/**/.venv/

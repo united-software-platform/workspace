@@ -1,4 +1,4 @@
-# Инструментарий окружения: mise — единственный менеджер (.tessera/rules/environment.md, ENV-001).
+# Инструментарий окружения: mise — единственный менеджер (openspec/specs/environment, ENV-001).
 # Харнессы (claude, codex, dsh) намеренно не закреплены: выбор агента остаётся за пользователем.
 # pitchfork — supervisor демонов общего набора сервисов (ENV-002).
 [tools]
@@ -7,6 +7,8 @@ python = "3.15"
 "npm:@fission-ai/openspec" = "2.1.0"
 "npm:openlore" = "3.8.0"
 pitchfork = "2"
+# liquibase — CLI миграций: корневая точка вызова (дочерний liquibase-forge пинит ту же версию)
+liquibase = "5.0.4"
 
 # Экспериментальная фича mise daemons принята стандартом (ENV-002); версии mise и pitchfork закреплены.
 [settings]
@@ -27,7 +29,7 @@ MINIO_PORT = "9000"
 # OpenSearch (+ Dashboards) и MinIO — run-форма docker: серверных бинарей в реестрах mise нет,
 # шаблоны {{ env.* }} подставляют секреты из .env и порты из [env] (рендерятся только в run).
 # Образ minio — собственная сборка форка united-software-platform/minio из исходников
-# upstream-тега: публичные образы MinIO закрыты (см. .tessera/rules/environment.md, ограничения).
+# upstream-тега: публичные образы MinIO закрыты (см. openspec/specs/environment/spec.md, ограничения).
 [daemons.postgres]
 preset = "postgres"
 version = "18"
@@ -82,7 +84,7 @@ sys.exit(0 if ok else 1)
 
 [tasks.init]
 description = "Полная инициализация локального окружения (все init-* по порядку)"
-depends = ["init-env", "init-gitignore", "init-tessera"]
+depends = ["init-env", "init-gitignore"]
 
 [tasks.init-env]
 description = "Создать .env из шаблона .env.example; существующий не перезаписывается"
@@ -102,19 +104,6 @@ for entry in '.env'; do
 done
 """
 
-[tasks.init-tessera]
-description = "Установить поставку tessera: навыки, правила, точку входа AGENTS.md; --scope project|user (умолчание project)"
-run = """
-scope=project
-while [ "$#" -gt 0 ]; do
-    case "$1" in
-        --scope) scope="$2"; shift 2 ;;
-        *) shift ;;
-    esac
-done
-curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/main/scripts/install.sh | bash -s -- --scope "$scope" --rules all --yes
-"""
-
 # OpenLore: интеграцию репозитория делает сам openlore (repo-only — только этот репозиторий,
 # без user-scope записей), mise лишь доставляет инструмент и даёт задачу инициализации.
 # Поверхность одна — agents-md: точка входа агентов в репозитории единственная (AGENTS.md),
@@ -123,19 +112,41 @@ curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/ma
 description = "Настроить интеграцию OpenLore в этом репозитории (AGENTS.md) и построить индекс (openlore install --repo-only --agent agents-md)"
 run = "openlore install --repo-only --agent agents-md"
 
+# Правила tessera — единственное, что зонтик берёт от поставки tessera после
+# WRSP-044: полный комплект снесён как несущий устаревшие механизмы, правила
+# остаются целевой ценностью. Состав и способ установки не прибиты к харнесу:
+# install.sh детектирует найденные харнесы окружения ставящего сам, правила
+# ложатся копиями в сам зонтик (.tessera/rules/ — коммитятся, секцию AGENTS.md
+# ведёт установщик). Компоненты formular и mattpocock-skills в состав не входят.
+[tasks.init-tessera-rules]
+description = "Подключить правила tessera к зонтику: минимальный состав --components tessera (без formular и mattpocock-skills) — правила копиями в .tessera/rules/ и секция обязательного чтения в AGENTS.md, навыки компонента симлинками в найденные харнесы ставящего; харнес не закреплён — поставка зависит от окружения ставящего. Снятие: install.sh --scope project --uninstall --yes"
+run = "curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/main/scripts/install.sh | bash -s -- --components tessera --scope project --rules all --yes"
+
+# Навыки mattpocock/skills — отдельный от tessera источник (WRSP-044: в минимальную
+# поставку не входят). Симлинки в стандартные каталоги Agent Skills проекта;
+# хардкода харнеса нет — какой каталог читать, решает сам харнес. Клон-источник
+# живёт на машине (~/.local/share/mattpocock-skills), в репозиторий идут только
+# симлинки; обновление — повторный запуск.
+[tasks.init-mattpocock-skills]
+description = "Установить навыки mattpocock/skills в проект: симлинки в .agents/skills (ZCode, Codex, Gemini CLI, OpenCode) и .claude/skills (при наличии .claude); свой каталог — --skills-dir <путь> (повторяемый), снятие симлинков вместе с клоном — --uninstall, справка — --help"
+run = 'bash scripts/install-mattpocock-skills.sh "$@"'
+
 [tasks.openspec-init]
-description = "Развернуть инструменты SDD: openspec init (--scope project по умолчанию, --tools передаёт вызывающий)"
+description = "Развернуть инструменты SDD: openspec init (--scope project; --tools <харнес|all|none> — умолчание claude, напр. --tools zcode или --tools claude,zcode)"
 run = """
 scope=project
+tools=claude
 passthrough=""
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --scope) scope="$2"; shift 2 ;;
         --scope=*) scope="${1#--scope=}"; shift ;;
+        --tools) tools="$2"; shift 2 ;;
+        --tools=*) tools="${1#--tools=}"; shift ;;
         *) passthrough="$passthrough $1"; shift ;;
     esac
 done
-openspec init --scope "$scope" --language ru $passthrough
+openspec init --scope "$scope" --tools "$tools" --language ru $passthrough
 """
 
 # Контейнер формальной проверки требований (add-formal-validation, ENV-001: инструменты

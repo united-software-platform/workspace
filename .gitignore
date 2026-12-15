@@ -46,16 +46,16 @@ tools/layout/.pytest_cache/
 tools/layout/.ruff_cache/
 # <<< domain-layout
 
-# >>> tessera-supply
-# Поставка tessera (WRSP-039): навыки ставятся ссылками установщика (mise run init-tessera)
-# в хранилище машины, правила — копиями в .tessera/rules/ (копии коммитятся, реестр — метка машины)
+# Навыки харнесов (.agents/skills — openspec init): машинные артефакты, коммиту не подлежат
 .agents/
-.tessera/registry.json
 # Проектные решения и их архив: локальные артефакты, коммиту не подлежат
 docs/archive/solutions/
 docs/solutions/
 # .claude — каталог харнеса Claude Code: настройки, команды openspec и навыки
 # (собственные и поставки) — артефакты машины, коммиту не подлежат
 .claude/
-# <<< tessera-supply
+# tessera — артефакты поставки правил (mise run init-tessera-rules): копии правил
+# и реестр установки зависят от окружения машины, в git не идут; секцию AGENTS.md
+# ведёт установщик и оставляет локальной правкой
+.tessera/
 .openlore/
