@@ -112,12 +112,23 @@ done
 description = "Настроить интеграцию OpenLore в этом репозитории (AGENTS.md) и построить индекс (openlore install --repo-only --agent agents-md)"
 run = "openlore install --repo-only --agent agents-md"
 
+# Правила tessera — единственное, что зонтик берёт от поставки tessera после
+# WRSP-044: полный комплект снесён как несущий устаревшие механизмы, правила
+# остаются целевой ценностью. Состав и способ установки не прибиты к харнесу:
+# install.sh детектирует найденные харнесы окружения ставящего сам, правила
+# ложатся копиями в сам зонтик (.tessera/rules/ — коммитятся, секцию AGENTS.md
+# ведёт установщик). Компоненты formular и mattpocock-skills в состав не входят.
 [tasks.init-tessera-rules]
-description = "Подключить правила tessera: минимальный состав (без formular и mattpocock-skills)"
+description = "Подключить правила tessera к зонтику: минимальный состав --components tessera (без formular и mattpocock-skills) — правила копиями в .tessera/rules/ и секция обязательного чтения в AGENTS.md, навыки компонента симлинками в найденные харнесы ставящего; харнес не закреплён — поставка зависит от окружения ставящего. Снятие: install.sh --scope project --uninstall --yes"
 run = "curl -fsSL https://raw.githubusercontent.com/united-software-platform/tessera/main/scripts/install.sh | bash -s -- --components tessera --scope project --rules all --yes"
 
+# Навыки mattpocock/skills — отдельный от tessera источник (WRSP-044: в минимальную
+# поставку не входят). Симлинки в стандартные каталоги Agent Skills проекта;
+# хардкода харнеса нет — какой каталог читать, решает сам харнес. Клон-источник
+# живёт на машине (~/.local/share/mattpocock-skills), в репозиторий идут только
+# симлинки; обновление — повторный запуск.
 [tasks.init-mattpocock-skills]
-description = "Установить навыки mattpocock/skills в проект: симлинки в .agents/skills (ZCode, Codex, Gemini CLI, OpenCode) и .claude/skills (при наличии .claude); свой каталог — --skills-dir <путь>, снятие — --uninstall"
+description = "Установить навыки mattpocock/skills в проект: симлинки в .agents/skills (ZCode, Codex, Gemini CLI, OpenCode) и .claude/skills (при наличии .claude); свой каталог — --skills-dir <путь> (повторяемый), снятие симлинков вместе с клоном — --uninstall, справка — --help"
 run = 'bash scripts/install-mattpocock-skills.sh "$@"'
 
 [tasks.openspec-init]
